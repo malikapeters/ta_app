@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_03_26_115328) do
+ActiveRecord::Schema[8.0].define(version: 2026_03_26_130801) do
   create_table "distributors", force: :cascade do |t|
     t.string "company"
     t.string "address"
@@ -59,5 +59,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_03_26_115328) do
     t.string "role"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "distributor_id"
   end
 end

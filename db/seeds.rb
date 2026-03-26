@@ -7,6 +7,13 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+# Clear existing data first
+OrderLineItem.destroy_all
+Order.destroy_all
+Sku.destroy_all
+Product.destroy_all
+User.destroy_all
+Distributor.destroy_all
 
 # Admin user
 User.create!(username: "admin", password: "password", role: "admin")
@@ -27,5 +34,7 @@ p3 = Product.create!(name: "Bio-Oil Dry Skin Gel 200ml")
 # SKUs
 Sku.create!(name: p1.name, product: p1, distributor: sa, price_per_unit: 85.00)
 Sku.create!(name: p2.name, product: p2, distributor: sa, price_per_unit: 150.00)
+Sku.create!(name: p3.name, product: p3, distributor: sa, price_per_unit: 200.00)
 Sku.create!(name: p1.name, product: p1, distributor: uk, price_per_unit: 6.50)
+Sku.create!(name: p2.name, product: p2, distributor: uk, price_per_unit: 7.00)
 Sku.create!(name: p3.name, product: p3, distributor: uk, price_per_unit: 9.00)
