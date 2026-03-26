@@ -1,0 +1,36 @@
+<div class="container mt-4">
+  <h1>Admin Dashboard</h1>
+  <p>Welcome, <%= current_user.username %>!</p>
+
+  <div class="row mt-4">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Distributors</h5>
+          <p><%= Distributor.count %> distributors</p>
+          <%= link_to "Manage Distributors", admin_distributors_path, class: "btn btn-primary" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Products</h5>
+          <p><%= Product.count %> products</p>
+          <%= link_to "Manage Products", admin_products_path, class: "btn btn-primary" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">SKUs</h5>
+          <p><%= Sku.count %> SKUs</p>
+          <%= link_to "Manage SKUs", admin_skus_path, class: "btn btn-primary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
