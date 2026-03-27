@@ -1,27 +1,20 @@
-<h1 class="mb-4">My Available Products</h1>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>SKUs</h1>
+  <%= link_to "Add New SKU", new_admin_sku_path, class: "btn btn-success" %>
+</div>
 
-<% if @skus.empty? %>
-  <div class="alert alert-warning">
-    No products have been configured for your account yet.
-    Please contact your administrator.
-  </div>
-<% else %>
-  <table class="table table-striped">
-    <thead class="custom-thead">
-      <tr>
-        <th>Product</th>
-        <th>Price per Unit</th>
-        <th>Price per Pallet (4,800 units)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @skus.each do |sku| %>
-        <tr>
-          <td><%= sku.product.name %></td>
-          <td><%= sku.price_per_unit %></td>
-          <td><%= sku.price_per_unit * 4800 %></td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-<% end %>
+<table class="table table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>Product</th>
+      <th>Distributor</th>
+      <th>Price per Unit</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @skus.each do |sku| %>
+      <%= render "sku", sku: sku %>
+    <% end %>
+  </tbody>
+</table>
