@@ -10,6 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
+# automatically filled when making the database
 ActiveRecord::Schema[8.0].define(version: 2026_03_26_193547) do
   create_table "distributors", force: :cascade do |t|
     t.string "company"

@@ -1,10 +1,12 @@
 Rails.application.routes.draw do
+  # ensures first page opened is the login page
   root "sessions#new"
 
   get    "/login",  to: "sessions#new"
   post   "/login",  to: "sessions#create"
   delete "/logout", to: "sessions#destroy"
 
+  # functionality for admin user
   namespace :admin do
     get "/", to: "dashboard#index", as: :dashboard
     resources :distributors
@@ -12,6 +14,7 @@ Rails.application.routes.draw do
     resources :skus
   end
 
+  # functionality for distributor user
   resources :orders, only: [ :index, :new, :create, :show ]
   resources :skus, only: [ :index ]
 end

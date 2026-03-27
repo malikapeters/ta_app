@@ -7,6 +7,8 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+
 # Clear existing data first
 OrderLineItem.destroy_all
 Order.destroy_all
@@ -15,18 +17,18 @@ Product.destroy_all
 User.destroy_all
 Distributor.destroy_all
 
-# Admin user
+# admin user
 User.create!(username: "admin", password: "password", role: "admin")
 
-# Distributors
+# distributors
 sa = Distributor.create!(company: "SA Distributor", country: "South Africa", currency: "ZAR")
 uk = Distributor.create!(company: "UK Distributor", country: "United Kingdom", currency: "GBP")
 
-# Distributor users
+# distributor users
 User.create!(username: "sa_user", password: "password", role: "distributor", distributor_id: sa.id)
 User.create!(username: "uk_user", password: "password", role: "distributor", distributor_id: uk.id)
 
-# Products
+# droducts
 p1 = Product.create!(name: "Bio-Oil Skincare Oil 60ml")
 p2 = Product.create!(name: "Bio-Oil Skincare Oil 125ml")
 p3 = Product.create!(name: "Bio-Oil Dry Skin Gel 200ml")
