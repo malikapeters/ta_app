@@ -1,0 +1,7 @@
+<tr>
+  <td><%= order.order_no %></td>
+  <td><%= order.delivery.strftime("%d %b %Y") %></td>
+  <td><%= number_to_currency(order.total_cost, unit: current_user.distributor.currency) %></td>
+  <td><%= order.created_at.strftime("%d %b %Y") %></td>
+  <td><%= link_to "View", order_path(order), class: "btn btn-sm btn-primary" %></td>
+</tr>

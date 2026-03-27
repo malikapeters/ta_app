@@ -1,0 +1,18 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1><%= title %></h1>
+  <%= link_to "Add New #{new_label}", new_path, class: "btn btn-success" %>
+</div>
+
+<table class="table table-striped">
+  <thead class="table-dark">
+    <tr>
+      <% headers.each do |header| %>
+        <th><%= header %></th>
+      <% end %>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <%= yield %>
+  </tbody>
+</table>

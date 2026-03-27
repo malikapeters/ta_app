@@ -1,0 +1,11 @@
+<tr>
+  <td><%= sku.product.name %></td>
+  <td><%= sku.distributor.company %></td>
+  <td><%= number_to_currency(sku.price_per_unit, unit: sku.distributor.currency) %></td>
+  <td>
+    <%= link_to "Edit", edit_admin_sku_path(sku), class: "btn btn-sm btn-warning" %>
+    <%= button_to "Delete", admin_sku_path(sku), method: :delete,
+        class: "btn btn-sm btn-danger",
+        form: { data: { turbo_confirm: 'Are you sure you want to delete this SKU?' } } %>
+  </td>
+</tr>

@@ -6,12 +6,12 @@ Rails.application.routes.draw do
   delete "/logout", to: "sessions#destroy"
 
   namespace :admin do
-    get "dashboard/index"
     get "/", to: "dashboard#index", as: :dashboard
     resources :distributors
     resources :products
     resources :skus
   end
 
-  resources :orders
+  resources :orders, only: [ :index, :new, :create, :show ]
+  resources :skus, only: [ :index ]
 end

@@ -1,0 +1,26 @@
+<h1 class="mb-4">My Available Products</h1>
+
+<% if @skus.empty? %>
+  <div class="alert alert-warning">
+    No products available. Please contact your administrator.
+  </div>
+<% else %>
+  <table class="table table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Product</th>
+        <th>Price per Unit (<%= @distributor.currency %>)</th>
+        <th>Price per Pallet (4,800 units)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @skus.each do |sku| %>
+        <tr>
+          <td><%= sku.product.name %></td>
+          <td><%= number_to_currency(sku.price_per_unit, unit: @distributor.currency) %></td>
+          <td><%= number_to_currency(sku.price_per_unit * 4800, unit: @distributor.currency) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

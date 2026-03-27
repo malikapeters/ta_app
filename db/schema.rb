@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_03_26_130801) do
+ActiveRecord::Schema[8.0].define(version: 2026_03_26_193547) do
   create_table "distributors", force: :cascade do |t|
     t.string "company"
     t.string "address"
@@ -51,6 +51,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_03_26_130801) do
     t.decimal "price_per_unit"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["product_id", "distributor_id"], name: "index_skus_on_product_id_and_distributor_id", unique: true
   end
 
   create_table "users", force: :cascade do |t|

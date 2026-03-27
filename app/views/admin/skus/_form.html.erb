@@ -1,0 +1,29 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <%= form_with model: [:admin, sku] do |f| %>
+      <%= render 'application/errors', object: sku %>
+
+      <div class="mb-3">
+        <%= f.label :product_id, 'Product', class: 'form-label' %>
+        <%= f.collection_select :product_id, @products, :id, :name,
+            { prompt: 'Select a product' },
+            { class: 'form-select', required: true } %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :distributor_id, 'Distributor', class: 'form-label' %>
+        <%= f.collection_select :distributor_id, @distributors, :id, :company,
+            { prompt: 'Select a distributor' },
+            { class: 'form-select', required: true } %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :price_per_unit, 'Price per Unit', class: 'form-label' %>
+        <%= f.number_field :price_per_unit, class: 'form-control',
+            step: '0.01', min: '0', required: true %>
+      </div>
+
+      <%= f.submit class: 'btn btn-primary' %>
+    <% end %>
+  </div>
+</div>

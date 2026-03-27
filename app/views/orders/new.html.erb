@@ -1,0 +1,129 @@
+<h1 class="mb-4">Place New Order</h1>
+
+<%= form_with model: @order, url: orders_path do |f| %>
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="mb-3">
+        <%= f.label :delivery, "Required Delivery Date", class: "form-label" %>
+        <%= f.date_field :delivery, class: "form-control",
+            min: Date.tomorrow, required: true, style: "max-width: 250px" %>
+        <small class="text-muted">Must be a future date</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-header custom-card-header text-white">
+      <h5 class="mb-0">Select Products</h5>
+    </div>
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price per Unit</th>
+            <th>Pallets</th>
+            <th>Total Units</th>
+            <th>Total Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @skus.each do |sku| %>
+            <tr>
+              <td><%= sku.product.name %></td>
+              <td><%= number_to_currency(sku.price_per_unit, unit: current_user.distributor.currency) %></td>
+              <td>
+                <div class="input-group" style="width: 140px">
+                  <button type="button" class="btn btn-outline-secondary decrement">-</button>
+                  <input type="number"
+                         name="skus[<%= sku.id %>]"
+                         value="0"
+                         min="0"
+                         class="form-control text-center pallet-input"
+                         data-price="<%= sku.price_per_unit %>">
+                  <button type="button" class="btn btn-outline-secondary increment">+</button>
+                </div>
+              </td>
+              <td class="total-units fw-bold">0</td>
+              <td class="total-cost fw-bold"><%= current_user.distributor.currency %> 0.00</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h4>Grand Total:
+        <span id="grand-total" class="text-primary">
+          <%= current_user.distributor.currency %> 0.00
+        </span>
+      </h4>
+    </div>
+  </div>
+
+  <%= f.submit "Place Order", class: "btn btn-success btn-lg" %>
+<% end %>
+
+<script>
+  const UNITS_PER_PALLET = 4800;
+  const currency = "<%= current_user.distributor.currency %>";
+
+  // update a single row when pallet quantity changes
+  function updateRow(row) {
+    const input = row.querySelector('.pallet-input');
+    const pallets = parseInt(input.value) || 0;
+    const pricePerUnit = parseFloat(input.dataset.price);
+
+    const totalUnits = pallets * UNITS_PER_PALLET;
+    const totalCost = totalUnits * pricePerUnit;
+
+    row.querySelector('.total-units').textContent = totalUnits.toLocaleString();
+    row.querySelector('.total-cost').textContent = currency + ' ' + totalCost.toFixed(2);
+
+    updateGrandTotal();
+  }
+
+  // recalculate grand total across all rows
+  function updateGrandTotal() {
+    let grandTotal = 0;
+
+    document.querySelectorAll('.pallet-input').forEach(input => {
+      const pallets = parseInt(input.value) || 0;
+      const pricePerUnit = parseFloat(input.dataset.price);
+      grandTotal += pallets * UNITS_PER_PALLET * pricePerUnit;
+    });
+
+    document.getElementById('grand-total').textContent =
+      currency + ' ' + grandTotal.toFixed(2);
+  }
+
+  // increment button
+  document.querySelectorAll('.increment').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const input = this.parentElement.querySelector('.pallet-input');
+      input.value = parseInt(input.value) + 1;
+      updateRow(this.closest('tr'));
+    });
+  });
+
+  // decrement button - dont allow below 0
+  document.querySelectorAll('.decrement').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const input = this.parentElement.querySelector('.pallet-input');
+      if (parseInt(input.value) > 0) {
+        input.value = parseInt(input.value) - 1;
+        updateRow(this.closest('tr'));
+      }
+    });
+  });
+
+  // handle manual input changes
+  document.querySelectorAll('.pallet-input').forEach(input => {
+    input.addEventListener('input', function() {
+      if (parseInt(this.value) < 0) this.value = 0;
+      updateRow(this.closest('tr'));
+    });
+  });
+</script>

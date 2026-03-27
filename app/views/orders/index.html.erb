@@ -1,0 +1,28 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>My Orders</h1>
+  <%= link_to "Place New Order", new_order_path, class: "btn btn-success" %>
+</div>
+
+<% if @orders.empty? %>
+  <div class="alert alert-info">
+    You have not placed any orders yet.
+    <%= link_to "Place your first order", new_order_path %>
+  </div>
+<% else %>
+  <table class="table table-striped">
+    <thead class="custom-thead">
+      <tr>
+        <th>Order Number</th>
+        <th>Delivery Date</th>
+        <th>Total Cost</th>
+        <th>Date Placed</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @orders.each do |order| %>
+        <%= render 'order', order: order %>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

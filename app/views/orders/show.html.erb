@@ -1,0 +1,44 @@
+<h1 class="mb-4">Order <%= @order.order_no %></h1>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <p><strong>Order Number:</strong> <%= @order.order_no %></p>
+    <p><strong>Required Delivery Date:</strong> <%= @order.delivery.strftime("%d %b %Y") %></p>
+    <p><strong>Date Placed:</strong> <%= @order.created_at.strftime("%d %b %Y") %></p>
+    <p class="mb-0"><strong>Distributor:</strong> <%= current_user.distributor.company %></p>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header custom-card-header text-white">
+    <h5 class="mb-0">Order Items</h5>
+  </div>
+  <div class="card-body">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Pallets</th>
+          <th>Total Units</th>
+          <th>Price per Unit</th>
+          <th>Total Cost</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @order.order_line_items.each do |item| %>
+          <%= render 'line_item', item: item %>
+        <% end %>
+      </tbody>
+      <tfoot>
+        <tr class="custom-thead text-white">
+          <td colspan="4"><strong>Grand Total</strong></td>
+          <td>
+            <strong>
+              <%= number_to_currency(@order.total_cost, unit: current_user.distributor.currency) %>
+            </strong>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

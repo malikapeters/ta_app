@@ -1,14 +1,16 @@
 class SessionsController < ApplicationController
   def new
+    # redirect if already logged in
     redirect_to root_after_login if logged_in?
   end
 
   def create
     user = User.find_by(username: params[:username])
 
+    # check user exists and password matches
     if user && user.password == params[:password]
       session[:user_id] = user.id
-      redirect_to root_after_login
+      redirect_to root_after_login, notice: "Logged in successfully"
     else
       flash[:alert] = "Invalid username or password"
       render :new, status: :unprocessable_entity
@@ -22,6 +24,7 @@ class SessionsController < ApplicationController
 
   private
 
+  # send admins to dashboard, distributors to their orders
   def root_after_login
     current_user.admin? ? admin_dashboard_path : orders_path
   end

@@ -1,0 +1,7 @@
+<tr>
+  <td><%= item.sku.product.name %></td>
+  <td><%= item.quantity %></td>
+  <td><%= item.total_units.to_s(:delimited) %></td>
+  <td><%= number_to_currency(item.price_per_unit, unit: current_user.distributor.currency) %></td>
+  <td><%= number_to_currency(item.line_total, unit: current_user.distributor.currency) %></td>
+</tr>
