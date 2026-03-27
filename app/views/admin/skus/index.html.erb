@@ -18,8 +18,8 @@
       <% @skus.each do |sku| %>
         <tr>
           <td><%= sku.product.name %></td>
-          <td><%= number_to_currency(sku.price_per_unit, unit: @distributor.currency) %></td>
-          <td><%= number_to_currency(sku.price_per_unit * 4800, unit: @distributor.currency) %></td>
+          <td><%= sku.price_per_unit %></td>
+          <td><%= sku.price_per_unit * 4800 %></td>
         </tr>
       <% end %>
     </tbody>
