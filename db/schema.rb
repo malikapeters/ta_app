@@ -10,8 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-# automatically filled when making the database
-ActiveRecord::Schema[8.0].define(version: 2026_03_26_193547) do
+ActiveRecord::Schema[8.0].define(version: 2026_03_28_183455) do
   create_table "distributors", force: :cascade do |t|
     t.string "company"
     t.string "address"
@@ -23,7 +22,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_03_26_193547) do
 
   create_table "order_line_items", force: :cascade do |t|
     t.integer "order_id"
-    t.integer "SKU_id"
+    t.integer "sku_id"
     t.integer "quantity"
     t.decimal "price_per_unit"
     t.decimal "total"

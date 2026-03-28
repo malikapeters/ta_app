@@ -21,7 +21,7 @@ class Order < ApplicationRecord
   private
 
   def generate_order_number
-    self.order_no ||= "ORD-#{SecureRandom.hex(4).upcase}"
+    self.order_no ||= "ORD-#{SecureRandom.hex(2).upcase}"
   end
 
   def delivery_must_be_in_future

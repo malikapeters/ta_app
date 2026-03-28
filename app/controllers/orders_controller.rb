@@ -22,6 +22,16 @@ class OrdersController < ApplicationController
     @order = Order.new(order_params)
     @order.distributor = current_user.distributor
 
+    # check params directly since line items dont exist yet at this point
+    selected_skus = params[:skus].select { |sku_id, quantity| quantity.to_i > 0 }
+
+    if selected_skus.empty?
+      flash[:alert] = "Please select at least one product with a quantity greater than zero"
+      @skus = current_user.distributor.skus.includes(:product)
+      render :new, status: :unprocessable_entity
+      return
+    end
+
     if @order.save
       create_line_items
       redirect_to orders_path, notice: "Order #{@order.order_no} placed successfully"
