@@ -1,14 +1,14 @@
-<h1 class="mb-4">My Available Products</h1>
+<h1 class="mb-4">My Available SKUs</h1>
 
 <% if @skus.empty? %>
   <div class="alert alert-warning">
-    No products available. Please contact your administrator.
+    No SKUs available. Please contact your administrator.
   </div>
 <% else %>
   <table class="table table-striped">
     <thead class="table-dark">
       <tr>
-        <th>Product</th>
+        <th>SKUs</th>
         <th>Price per Unit (<%= @distributor.currency %>)</th>
         <th>Price per Pallet (4,800 units)</th>
       </tr>

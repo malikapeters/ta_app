@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "dashboard/index"
   # ensures first page opened is the login page
   root "sessions#new"
 

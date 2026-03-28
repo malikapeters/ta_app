@@ -24,8 +24,8 @@ class SessionsController < ApplicationController
 
   private
 
-  # send admins to dashboard, distributors to their orders
+  # send admins & distributors to respective dashboards
   def root_after_login
-    current_user.admin? ? admin_dashboard_path : orders_path
+    current_user.admin? ? admin_dashboard_path : dashboard_index_path
   end
 end

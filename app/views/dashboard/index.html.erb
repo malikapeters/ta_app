@@ -1,0 +1,27 @@
+<h1 class="mb-4">Distributor Dashboard</h1>
+
+<div class="row g-4">
+  <div class="col-md-3">
+    <div class="card shadow-sm text-center p-3">
+      <h2 class="display-6 fw-bold"><%= @distributor_count %></h2>
+      <p class="text-muted">My Orders</p>
+      <%= link_to "Manage", orders_path, class: "btn btn-sm btn-primary" %>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card shadow-sm text-center p-3">
+      <h2 class="display-6 fw-bold"><%= @product_count %></h2>
+      <p class="text-muted">My SKUs</p>
+      <%= link_to "Manage", skus_path, class: "btn btn-sm btn-primary" %>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card shadow-sm text-center p-3">
+      <h2 class="display-6 fw-bold"><%= @sku_count %></h2>
+      <p class="text-muted">Place Order</p>
+      <%= link_to "Manage", new_order_path, class: "btn btn-sm btn-primary" %>
+    </div>
+  </div>
+</div>
