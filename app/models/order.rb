@@ -20,9 +20,13 @@ class Order < ApplicationRecord
 
   private
 
-  def generate_order_number
-    self.order_no ||= "ORD-#{SecureRandom.hex(2).upcase}"
-  end
+def generate_order_number
+  last_order = Order.order(:id).last
+  next_number = last_order ? last_order.id + 1 : 1
+
+  # pad with zeros so it looks like ORD01, ORD02 etc
+  self.order_no ||= "ORD#{next_number.to_s.rjust(2, '0')}"
+end
 
   def delivery_must_be_in_future
     return unless delivery.present?

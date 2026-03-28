@@ -13,6 +13,14 @@ class Admin::DistributorsController < Admin::BaseController
     @distributor = Distributor.new(distributor_params)
 
     if @distributor.save
+      username = "#{@distributor.country.downcase.gsub(' ', ' ')}_user"
+
+      User.create!(
+        username: username,
+        password: "password",
+        role: "distributor",
+        distributor_id: @distributor.id
+      )
       redirect_to admin_distributors_path, notice: "Distributor created successfully"
     else
       render :new, status: :unprocessable_entity

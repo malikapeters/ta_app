@@ -14,7 +14,7 @@ class OrdersController < ApplicationController
 
     # redirect early if distributor has no skus set up
     if @skus.empty?
-      redirect_to orders_path, alert: "No products available. Please contact your administrator."
+      redirect_to orders_path, alert: "No SKUs available. Please contact your administrator."
     end
   end
 
