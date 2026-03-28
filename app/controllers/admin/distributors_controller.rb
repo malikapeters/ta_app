@@ -39,6 +39,8 @@ class Admin::DistributorsController < Admin::BaseController
   end
 
   def destroy
+    @distributor.users.destroy_all
+
     @distributor.destroy
     redirect_to admin_distributors_path, notice: "Distributor deleted"
   end
